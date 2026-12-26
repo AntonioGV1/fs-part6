@@ -10,7 +10,7 @@ const AnecdoteList = () => {
 
     const handleVote = (anecdote) => {
         vote(anecdote.id)
-        showNotification(`You voted '${anecdote.content}'`)
+        showNotification(`you voted '${anecdote.content}'`)
     }
 
     return (
