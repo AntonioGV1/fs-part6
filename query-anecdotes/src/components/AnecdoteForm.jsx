@@ -11,8 +11,14 @@ const AnecdoteForm = () => {
     event.preventDefault()
     const content = event.target.anecdote.value
     event.target.reset()
-    addAnecdote(content)
-    showNotification(`anecdote created: '${content}'`)
+    addAnecdote(content, {
+      onSuccess: () => {
+        showNotification(`anecdote created: '${content}'`)
+      },
+      onError: (error) => {
+        showNotification(error.message)
+      }
+    })
   }
 
   return (

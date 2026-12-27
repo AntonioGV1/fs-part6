@@ -18,7 +18,8 @@ export const createAnecdote = async (content) => {
     })
 
     if (!response.ok) {
-        throw new Error('Failed to create anecdote')
+        const data = await response.json()
+        throw new Error(data.error || 'Failed to create anecdote')
     }
 
     return await response.json()
