@@ -6,8 +6,6 @@ const AnecdoteList = () => {
     const { vote, remove } = useAnecdoteActions()
     const { showNotification } = useNotificationActions()
 
-    const sorted = anecdotes.toSorted((a, b) => b.votes - a.votes)
-
     const handleVote = (anecdote) => {
         vote(anecdote.id)
         showNotification(`you voted '${anecdote.content}'`)
@@ -15,7 +13,7 @@ const AnecdoteList = () => {
 
     return (
         <div>
-            {sorted.map((anecdote) => (
+            {anecdotes.map((anecdote) => (
                 <div key={anecdote.id}>
                     <div>{anecdote.content}</div>
                     <div>
