@@ -63,4 +63,19 @@ describe('anecdote store', () => {
     const contents = anecdotes.current.map(a => a.content)
     expect(contents).toEqual(['code review', 'clean code'])
   })
+  it('voting increases the number of votes', async () => {
+    const anecdote = { id: '1', content: 'Test', votes: 0 }
+    anecdoteService.getAll.mockResolvedValue([anecdote])
+    anecdoteService.update.mockResolvedValue({ ...anecdote, votes: 1 })
+
+    const { result } = renderHook(() => useAnecdoteActions())
+    await act(async () => {
+      result.current.setFilter('') 
+      await result.current.initialize()
+      await result.current.vote(anecdote.id)
+    })
+
+    const { result: anecdotes } = renderHook(() => useAnecdotes())
+    expect(anecdotes.current[0].votes).toBe(1)
+  })
 })
