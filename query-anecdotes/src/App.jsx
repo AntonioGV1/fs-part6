@@ -1,13 +1,12 @@
 import { useAnecdotes } from './hooks/useAnecdotes'
 import AnecdoteForm from './components/AnecdoteForm'
 import Notification from './components/Notification'
-import { useContext } from 'react'
-import NotificationContext from './NotificationContext'
+import { useNotify } from './hooks/useNotify'
 
 const App = () => {
   const { anecdotes, isPending, isError, voteAnecdote } = useAnecdotes()
 
-  const { showNotification } = useContext(NotificationContext)
+  const { showNotification } = useNotify()
 
   const handleVote = (anecdote) => {
     voteAnecdote(anecdote)
