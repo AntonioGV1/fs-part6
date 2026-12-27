@@ -1,9 +1,18 @@
 import { useAnecdotes } from './hooks/useAnecdotes'
 import AnecdoteForm from './components/AnecdoteForm'
 import Notification from './components/Notification'
+import { useContext } from 'react'
+import NotificationContext from './NotificationContext'
 
 const App = () => {
   const { anecdotes, isPending, isError, voteAnecdote } = useAnecdotes()
+
+  const { showNotification } = useContext(NotificationContext)
+
+  const handleVote = (anecdote) => {
+    voteAnecdote(anecdote)
+    showNotification(`you voted '${anecdote.content}'`)
+  }
 
   if (isPending) {
     return <div>loading data...</div>
@@ -25,7 +34,7 @@ const App = () => {
           <div>{anecdote.content}</div>
           <div>
             has {anecdote.votes}
-            <button onClick={() => voteAnecdote(anecdote)}>vote</button>
+            <button onClick={() => handleVote(anecdote)}>vote</button>
           </div>
         </div>
       ))}
